@@ -1,6 +1,17 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
+
+type ReportLine = {
+  lineId: string;
+  currentModel?: string;
+  recommendedModel?: {
+    name?: string;
+  };
+  savings: number;
+};
+
+
 async function load(id: string) {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY)
     return null;
@@ -69,7 +80,7 @@ export default async function ReportPage({
             </tr>
           </thead>
           <tbody>
-            {(r.lines || []).map((x: any) => (
+            {(r.lines || []).map((x: ReportLine) => (
               <tr key={x.lineId}>
                 <td>{x.currentModel || "Current model"}</td>
                 <td>{x.recommendedModel?.name}</td>
